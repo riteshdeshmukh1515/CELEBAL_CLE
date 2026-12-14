@@ -1,0 +1,38 @@
+[
+  {
+    "customer_id": "C01",
+    "name": "Asha Rao",
+    "signup_date": "2025-01-15",
+    "email": "asha@example.com"
+  },
+  {
+    "customer_id": "C02",
+    "name": "  Vikram Shah ",
+    "signup_date": "20/02/2025",
+    "email": ""
+  },
+  {
+    "customer_id": "C03",
+    "name": "Meera Iyer",
+    "signup_date": null,
+    "email": "meera@example.com"
+  },
+  {
+    "customer_id": "C03",
+    "name": "Meera Iyer",
+    "signup_date": null,
+    "email": "meera@example.com"
+  },
+  {
+    "customer_id": null,
+    "name": "Unknown",
+    "signup_date": "2025-04-01",
+    "email": null
+  },
+  {
+    "customer_id": "C04",
+    "name": "Rahul Das",
+    "signup_date": "31/02/2025",
+    "email": "null"
+  }
+]

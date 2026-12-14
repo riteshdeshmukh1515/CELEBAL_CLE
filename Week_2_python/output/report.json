@@ -1,0 +1,48 @@
+{
+  "started_utc": "2026-12-14T17:07:54+00:00",
+  "datasets": {
+    "orders.csv": {
+      "rows_in": 8,
+      "invalid_dates": {
+        "order_date": 1
+      },
+      "invalid_numbers": {
+        "amount": 1
+      },
+      "empty_rows_dropped": 1,
+      "missing_required_dropped": 1,
+      "duplicates_dropped": 1,
+      "rows_out": 5
+    },
+    "customers.json": {
+      "rows_in": 6,
+      "invalid_dates": {
+        "signup_date": 1
+      },
+      "invalid_numbers": {},
+      "empty_rows_dropped": 0,
+      "missing_required_dropped": 1,
+      "duplicates_dropped": 1,
+      "rows_out": 4
+    },
+    "products.parquet": {
+      "rows_in": 5,
+      "invalid_dates": {
+        "launch_date": 0
+      },
+      "invalid_numbers": {
+        "price": 0
+      },
+      "empty_rows_dropped": 0,
+      "missing_required_dropped": 1,
+      "duplicates_dropped": 1,
+      "rows_out": 3
+    }
+  },
+  "api": {
+    "url": "https://pypi.org/pypi/requests/json",
+    "saved_to": "api_data.json"
+  },
+  "errors": [],
+  "status": "success"
+}

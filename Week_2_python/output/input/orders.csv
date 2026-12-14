@@ -1,0 +1,9 @@
+Order ID,Customer ID,Order Date,Amount,City
+1001,C01,2026-11-02,250.50,Mumbai
+1002,C02,03/11/2026,"1,200", Pune
+1002,C02,03/11/2026,"1,200", Pune
+1003,C03,05-Nov-2026,N/A,Delhi
+1004,,2026-11-07,99,Chennai
+1005,C04,not a date,410,
+,,,,
+1006,C01,2026-11-09,abc,Mumbai

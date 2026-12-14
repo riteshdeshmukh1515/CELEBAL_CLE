@@ -1,0 +1,16 @@
+2026-12-14 22:37:54,224 | INFO    | pipeline | Read orders.csv: 8 rows, 5 columns
+2026-12-14 22:37:54,240 | WARNING | pipeline | 1 date value(s) in 'order_date' set to null
+2026-12-14 22:37:54,241 | WARNING | pipeline | 1 number value(s) in 'amount' set to null
+2026-12-14 22:37:54,241 | INFO    | pipeline | Cleaned: 8 -> 5 rows
+2026-12-14 22:37:54,245 | INFO    | pipeline | Saved orders_clean.parquet (5 rows)
+2026-12-14 22:37:54,256 | INFO    | pipeline | Read customers.json: 6 rows, 4 columns
+2026-12-14 22:37:54,261 | WARNING | pipeline | 1 date value(s) in 'signup_date' set to null
+2026-12-14 22:37:54,261 | INFO    | pipeline | Cleaned: 6 -> 4 rows
+2026-12-14 22:37:54,265 | INFO    | pipeline | Saved customers_clean.parquet (4 rows)
+2026-12-14 22:37:54,540 | INFO    | pipeline | Read products.parquet: 5 rows, 4 columns
+2026-12-14 22:37:54,545 | INFO    | pipeline | Cleaned: 5 -> 3 rows
+2026-12-14 22:37:54,549 | INFO    | pipeline | Saved products_clean.parquet (3 rows)
+2026-12-14 22:37:54,549 | INFO    | pipeline | GET https://pypi.org/pypi/requests/json
+2026-12-14 22:37:55,255 | INFO    | pipeline | Saved api_data.json
+2026-12-14 22:37:55,257 | INFO    | pipeline | Saved report.json
+2026-12-14 22:37:55,257 | INFO    | pipeline | Finished: success (0 error(s))
