@@ -139,8 +139,8 @@ Follow these steps to execute the assignment:
 | File | Description |
 |---|---|
 | `README.md` | Assignment overview and instructions |
-| `SQL_Assignment_Ecommerce.sql` | SQL queries with comments |
-| `Screenshots/` | Query execution results |
+| `SQL_quries.sql` | SQL queries with comments |
+| `Week-1 SQL_Queries_Documentaion` | Query execution results screenshots with theory |
 
 ## 🎓 9. Learning Outcomes
 
