@@ -1,121 +1,170 @@
-<div align="center">
+# 📘 Data Pipeline Practical Assignment
 
-# 🧹 Data Cleaning Pipeline
+### CSV • JSON • Parquet • Data Cleaning • REST API • Logging
 
-**Messy files in. Clean Parquet out.**
-
-![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
-![pandas](https://img.shields.io/badge/pandas-2.2+-150458?logo=pandas&logoColor=white)
-![Parquet](https://img.shields.io/badge/Output-Parquet-50ABF1)
-
-</div>
+<p align="center">
+  <img src="https://img.shields.io/badge/Language-Python-blue?style=for-the-badge&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/Library-pandas-orange?style=for-the-badge&logo=pandas" />
+  <img src="https://img.shields.io/badge/Tasks-4-success?style=for-the-badge" />
+</p>
 
 ---
 
-## ✨ Features
+## 📌 1. Assignment Overview
 
-| | Feature | Details |
-|---|---|---|
-| 📥 | **Reads 3 formats** | CSV, JSON and Parquet |
-| 🕳️ | **Handles nulls** | `N/A`, `null`, `none`, blanks and `-` become real nulls |
-| 📅 | **Fixes dates** | Converts mixed formats to one date type |
-| 👯 | **Removes duplicates** | Catches rows that differ only by spacing or date format |
-| 🌐 | **Calls a REST API** | Timeout and automatic retries |
-| 📝 | **Logs everything** | To the screen and to a log file |
-| 🛡️ | **Fails safely** | One bad file does not stop the others |
+This assignment focuses on building a **Data Cleaning Pipeline** using Python and pandas.
 
-## 🚀 Quick Start
+The main purpose is to understand how data is read from different file formats, cleaned, saved and collected from a web API.
 
-```bash
-pip install pandas pyarrow requests
-python pipeline.py
-```
+All **4 tasks** are implemented in a single script, `pipeline.py`, using a reusable function called `run_pipeline()`.
 
-The script creates its own sample data, so it runs straight away.
-The API step needs an internet connection.
+## 🎯 2. Assignment Objectives
 
-## 🔄 How It Works
+- Read CSV, JSON and Parquet files using pandas.
+- Handle missing values written in different ways.
+- Convert mixed date formats into a single date type.
+- Remove empty and duplicate rows.
+- Save cleaned data in Parquet format.
+- Pull data from a public REST API and save it as JSON.
+- Create a reusable function.
+- Apply logging and error handling.
 
-```text
- CSV ─────┐
- JSON ────┼──▶ 📖 Read ──▶ 🧽 Clean ──▶ 💾 Parquet
- Parquet ─┘
+## 🛠️ 3. Tools & Technologies
 
- REST API ───▶ 🌐 Fetch ──────────────▶ 📄 JSON
-```
+| Technology      | Description                          |
+| --------------- | ------------------------------------ |
+| 🐍 Python 3.10+ | Programming language                 |
+| 🐼 pandas       | Reading and cleaning data            |
+| 🏹 PyArrow      | Reading and writing Parquet files    |
+| 🌐 Requests     | Calling the REST API                 |
+| 📝 logging      | Recording what the script does       |
 
-## 📂 Project Structure
+## 🗄️ 4. Data Structure
 
-```text
-Week-2_python/
-├── pipeline.py                  # all the code
-└── output/
-    ├── input/                   # sample files
-    ├── orders_clean.parquet
-    ├── customers_clean.parquet
-    ├── products_clean.parquet
-    ├── api_data.json            # API response
-    ├── report.json              # row counts and errors
-    └── pipeline.log             # run history
-```
+**Input Folder:** `output/input/` (sample files created by the script)
 
-## 📊 Sample Results
+| File               | Description                  | Rows |
+| ------------------ | ---------------------------- | :--: |
+| `orders.csv`       | Stores customer order details |  8   |
+| `customers.json`   | Stores customer information   |  6   |
+| `products.parquet` | Stores product details        |  5   |
 
-| File | Rows in | Rows out | Duplicates removed |
-|---|:---:|:---:|:---:|
-| `orders.csv` | 8 | 5 | 1 |
-| `customers.json` | 6 | 4 | 1 |
-| `products.parquet` | 5 | 3 | 1 |
+### 🔄 Data Flow
 
-Other removed rows were empty or had no ID.
+- CSV, JSON, Parquet → Read → Clean → Save as Parquet
+- REST API → Fetch → Save as JSON
+- Both → Log file and summary report
 
-### Before and after
+## 📚 5. Concepts Implemented
 
-**Before** (`orders.csv`)
+### 01. File Reading
 
-```text
-Order ID,Customer ID,Order Date,Amount,City
-1002,C02,03/11/2026,"1,200", Pune
-1002,C02,03/11/2026,"1,200", Pune
-1003,C03,05-Nov-2026,N/A,Delhi
-```
+- `read_csv()`
+- `read_json()`
+- `read_parquet()`
 
-**After** (`orders_clean.parquet`)
+### 02. Null Handling
 
-| order_id | customer_id | order_date | amount | city |
-|---|---|---|---|---|
-| 1002 | C02 | 2026-11-03 | 1200.0 | Pune |
-| 1003 | C03 | 2026-11-05 | *null* | Delhi |
+- Blank, `-`, `NA`, `N/A`, `null`, `none` and `nan` become null
+- Rows with every value null are removed
+- Rows missing a required ID are removed
+- Chosen columns are filled with `Unknown`
 
-## 🧩 Use Your Own Data
+### 03. Date & Number Cleaning
 
-Edit the `DATASETS` list inside `main()`, and delete the `make_sample_data(inputs)` line:
+- Accepted dates: `YYYY-MM-DD`, `DD/MM/YYYY`, `DD-Mon-YYYY`
+- Unreadable dates and numbers become null
+- Commas are removed from numbers, so `1,200` becomes `1200`
 
-```python
-DATASETS = [
-    {"path": "sales.csv",
-     "date_columns": ["sale_date"],
-     "numeric_columns": ["total"],
-     "required_columns": ["sale_id"],
-     "fill_values": {"region": "Unknown"}},
-]
-```
+### 04. Duplicate Removal
 
-> 💡 Write column names in lowercase with underscores: `Sale Date` becomes `sale_date`.
+- Text is trimmed and dates are standardised first
+- Exact duplicate rows are then removed, keeping the first
 
-To use another API, change `api_url` in `main()`.
+### 05. REST API
 
-## ⚠️ Good to Know
+- **Source:** `https://pypi.org/pypi/requests/json` (no key needed)
+- **Timeout:** 15 seconds
+- **Retries:** Up to 3 for connection problems and busy or failing servers
 
-- Slash dates are read **day first**: `03/11/2026` is 3 November.
-- Dates in other formats become null and are logged as warnings.
-- Files are loaded fully into memory.
-- Only one API response is fetched (no pagination).
+### 06. Logging & Error Handling
+
+- **INFO:** Records each step.
+- **WARNING:** Reports values that could not be converted.
+- **ERROR:** Records a failed step with full details, then continues with the rest.
+
+## 📝 6. Assignment Task List
+
+| No. | Task Description                                       | Function        |
+| :-: | ------------------------------------------------------ | --------------- |
+| 01  | Read CSV, JSON and Parquet files with pandas           | `read_file()`   |
+| 02  | Clean nulls, dates and duplicates, and save as Parquet | `clean()`, `save_parquet()` |
+| 03  | Pull data from a public REST API and save the JSON     | `fetch_json()`, `save_json()` |
+| 04  | Wrap it in a reusable function with logging and error handling | `run_pipeline()` |
+
+<details>
+<summary><b>📊 Cleaning Results</b></summary>
+
+| File               | Rows Before | Rows After |
+| ------------------ | :---------: | :--------: |
+| `orders.csv`       |      8      |     5      |
+| `customers.json`   |      6      |     4      |
+| `products.parquet` |      5      |     3      |
+| **Total**          |   **19**    |   **12**   |
+
+</details>
+
+## ⚙️ 7. How to Execute
+
+Follow these steps to execute the assignment:
+
+1. Install Python 3.10 or newer.
+2. Open a terminal in the project folder.
+3. Install the libraries:
+   ```bash
+   pip install pandas pyarrow requests
+   ```
+4. Run the script:
+   ```bash
+   python pipeline.py
+   ```
+5. Check that the log ends with `Finished: success (0 error(s))`.
+6. Open the `output/` folder to view the results.
+
+## 📂 8. Assignment Files
+
+| File                             | Description                          |
+| -------------------------------- | ------------------------------------ |
+| `README.md`                      | Assignment overview and instructions |
+| `pipeline.py`                    | Complete Python code                 |
+| `output/input/`                  | Sample input files                   |
+| `output/*_clean.parquet`         | Three cleaned data files             |
+| `output/api_data.json`           | Data pulled from the API             |
+| `output/report.json`             | Row counts and errors                |
+| `output/pipeline.log`            | Execution log                        |
+
+## 🎓 9. Learning Outcomes
+
+After completing this assignment, the following skills are developed:
+
+- Working with CSV, JSON and Parquet formats.
+- Cleaning missing, incorrect and duplicate data.
+- Using pandas DataFrames.
+- Consuming a REST API.
+- Writing reusable functions.
+- Adding logging and error handling to a program.
+
+## 🏁 10. Conclusion
+
+This assignment provides practical experience in building a data pipeline using Python.
+
+By reading three file formats, cleaning the data, calling a REST API and wrapping the steps in a reusable function, the basic stages of data engineering are explored.
+
+The assignment strengthens the understanding of how raw data can be turned into clean and reliable data for analysis.
 
 ---
 
-<div align="center">
-
-Built with 🐍 Python and 🐼 pandas
-
-</div>
+<p align="center">
+  <b>📘 Data Pipeline Practical Assignment</b><br/>
+  <i>Learning Data Engineering Through Practical Implementation</i>
+</p>
