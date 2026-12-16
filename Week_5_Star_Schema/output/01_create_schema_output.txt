@@ -1,0 +1,10 @@
++--------------------+
+| Tables_in_trips_dw |
++--------------------+
+| dim_date           |
+| dim_payment_type   |
+| dim_zone           |
+| fact_trips         |
+| stg_trips          |
+| stg_zone           |
++--------------------+

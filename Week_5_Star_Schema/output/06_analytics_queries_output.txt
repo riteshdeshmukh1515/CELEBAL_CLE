@@ -1,0 +1,97 @@
++-----------+------------+---------------------+-------+---------+
+| month_num | month_name | payment_desc        | trips | revenue |
++-----------+------------+---------------------+-------+---------+
+|         1 | January    | No charge / dispute |    11 |  728.00 |
+|         1 | January    | Credit card         |    11 |  700.00 |
+|         1 | January    | Cash                |    12 |  662.00 |
+|         1 | January    | Digital wallet      |    11 |  562.00 |
+|         2 | February   | Digital wallet      |    10 |  798.00 |
+|         2 | February   | No charge / dispute |    10 |  678.00 |
+|         2 | February   | Cash                |     9 |  542.00 |
+|         2 | February   | Credit card         |    10 |  538.00 |
+|         3 | March      | Digital wallet      |    11 |  744.00 |
+|         3 | March      | Credit card         |    10 |  615.00 |
+|         3 | March      | No charge / dispute |     9 |  601.00 |
+|         3 | March      | Cash                |     9 |  569.00 |
+|         4 | April      | Cash                |    10 |  694.00 |
+|         4 | April      | Digital wallet      |    10 |  628.00 |
+|         4 | April      | No charge / dispute |     9 |  565.00 |
+|         4 | April      | Credit card         |    10 |  522.00 |
+|         5 | May        | Credit card         |    10 |  726.00 |
+|         5 | May        | Cash                |    10 |  682.00 |
+|         5 | May        | Digital wallet      |     9 |  605.00 |
+|         5 | May        | No charge / dispute |    11 |  591.00 |
+|         6 | June       | No charge / dispute |    10 |  758.00 |
+|         6 | June       | Cash                |    10 |  661.00 |
+|         6 | June       | Credit card         |     9 |  655.00 |
+|         6 | June       | Digital wallet      |     9 |  524.00 |
+|         7 | July       | Digital wallet      |    16 | 1125.00 |
+|         7 | July       | No charge / dispute |    15 | 1052.00 |
+|         7 | July       | Cash                |    15 |  861.00 |
+|         7 | July       | Credit card         |    15 |  789.00 |
+|         8 | August     | Credit card         |    15 | 1089.00 |
+|         8 | August     | Cash                |    15 | 1053.00 |
+|         8 | August     | No charge / dispute |    15 |  913.00 |
+|         8 | August     | Digital wallet      |    14 |  810.00 |
++-----------+------------+---------------------+-------+---------+
++------------------+-------+---------+-----------+
+| zone_name        | trips | revenue | avg_miles |
++------------------+-------+---------+-----------+
+| Harbor Point     |    70 | 4450.00 |      6.90 |
+| Riverdale        |    70 | 4445.00 |      6.89 |
+| Midtown          |    70 | 4347.00 |      6.74 |
+| Downtown         |    30 | 1905.00 |      6.90 |
+| Astoria          |    30 | 1926.00 |      7.00 |
+| St. George       |    30 | 1965.00 |      7.10 |
+| Williamsburg     |    30 | 1986.00 |      7.20 |
+| Airport Terminal |    30 | 2016.00 |      7.30 |
++------------------+-------+---------+-----------+
++---------------------+---------------+---------+---------+
+| view_type           | borough       | pickups | revenue |
++---------------------+---------------+---------+---------+
+| AS-IS (current)     | Bronx         |      70 | 4445.00 |
+| AS-IS (current)     | Brooklyn      |      30 | 1986.00 |
+| AS-IS (current)     | Manhattan     |     100 | 6252.00 |
+| AS-IS (current)     | Queens        |     130 | 8392.00 |
+| AS-IS (current)     | Staten Island |      30 | 1965.00 |
+| AS-WAS (historical) | Bronx         |      70 | 4445.00 |
+| AS-WAS (historical) | Brooklyn      |      60 | 3831.00 |
+| AS-WAS (historical) | Manhattan     |     100 | 6252.00 |
+| AS-WAS (historical) | Queens        |     100 | 6547.00 |
+| AS-WAS (historical) | Staten Island |      30 | 1965.00 |
++---------------------+---------------+---------+---------+
++--------------+----------+------------+----------------------+--------------------+---------+
+| zone_name    | borough  | version_no | effective_start_date | effective_end_date | pickups |
++--------------+----------+------------+----------------------+--------------------+---------+
+| Harbor Point | Brooklyn |          1 | 2026-01-01           | 2026-06-30         |      30 |
+| Harbor Point | Queens   |          2 | 2026-07-01           | 9999-12-31         |      40 |
++--------------+----------+------------+----------------------+--------------------+---------+
++----------+-------+----------+---------+
+| day_type | trips | avg_fare | avg_tip |
++----------+-------+----------+---------+
+| Weekday  |   264 |    60.65 |    4.49 |
+| Weekend  |    96 |    56.51 |    4.33 |
++----------+-------+----------+---------+
++------------------+------------------+-------+
+| pickup_zone      | dropoff_zone     | trips |
++------------------+------------------+-------+
+| Midtown          | Williamsburg     |    44 |
+| Harbor Point     | St. George       |    43 |
+| Airport Terminal | Airport Terminal |    30 |
+| Astoria          | Riverdale        |    30 |
+| Downtown         | Downtown         |    30 |
++------------------+------------------+-------+
++-------------------------------------------------+--------+
+| check_name                                      | issues |
++-------------------------------------------------+--------+
+| zones with != 1 current row                     |      0 |
+| overlapping version date ranges                 |      0 |
+| current rows not open-ended                     |      0 |
+| fact pickup zone version not valid on trip date |      0 |
+| staging trips missing from fact                 |      0 |
++-------------------------------------------------+--------+
++-----------------+---------------+---------------+------------------+
+| fact_trips_rows | dim_zone_rows | dim_date_rows | dim_payment_rows |
++-----------------+---------------+---------------+------------------+
+|             360 |            11 |           365 |                4 |
++-----------------+---------------+---------------+------------------+
