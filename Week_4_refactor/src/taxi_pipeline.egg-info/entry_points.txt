@@ -1,0 +1,2 @@
+[console_scripts]
+taxi-pipeline = taxi_pipeline.cli:main
