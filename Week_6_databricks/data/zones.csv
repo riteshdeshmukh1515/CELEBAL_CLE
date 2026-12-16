@@ -1,0 +1,10 @@
+zone_id,zone_name,borough,service_zone
+1,Midtown,Manhattan,Yellow Zone
+2,Downtown,Manhattan,Yellow Zone
+3,Williamsburg,Brooklyn,Boro Zone
+4,Harbor Point,Queens,Boro Zone
+5,Astoria,Queens,Boro Zone
+6,Airport Terminal,Queens,Airports
+7,Riverdale,Bronx,Boro Zone
+8,St. George,Staten Island,Boro Zone
+9,Tech Park,Queens,Boro Zone

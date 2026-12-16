@@ -1,0 +1,37 @@
+
+== row counts
+            t   n
+        trips 360
+        zones   9
+payment_types   4
+
+== 03-C revenue by payment_code
+ payment_code  trips  revenue
+            1     90   5634.0
+            2     90   5724.0
+            3     90   5796.0
+            4     90   5886.0
+
+== 03-D pickups by borough
+      borough  pickups   fare
+       Queens      130 7818.0
+    Manhattan      100 5811.0
+        Bronx       70 4128.0
+     Brooklyn       30 1854.0
+Staten Island       30 1827.0
+
+== 05 revenue by month/payment (first 8 rows)
+year_month        payment_desc  trips  revenue
+   2026-01 No charge / dispute     11    728.0
+   2026-01         Credit card     11    700.0
+   2026-01                Cash     12    662.0
+   2026-01      Digital wallet     11    562.0
+   2026-02      Digital wallet     10    798.0
+   2026-02 No charge / dispute     10    678.0
+   2026-02                Cash      9    542.0
+   2026-02         Credit card     10    538.0
+
+== 05 weekday vs weekend
+day_type  trips  avg_fare  avg_tip
+ Weekday    264     60.65     4.49
+ Weekend     96     56.51     4.33
