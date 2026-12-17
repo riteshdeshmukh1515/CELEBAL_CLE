@@ -114,8 +114,7 @@ Week-6-Databricks-Unity-Catalog/
 ├── scripts/
 │   └── upload_with_cli.sh
 │
-├── docs/
-│   └── upload_files_to_volume.md
+├── Screenshots/
 │
 └── validation/
     └── local_validation_output.txt
