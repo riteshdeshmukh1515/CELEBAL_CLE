@@ -1,3 +1,4 @@
+
 # 🚀 Celebal Learning Engagement (CLE)
 
 <h3 align="center">Big Data Engineering | Enterprise Data Warehouse | Cloud Data Platforms</h3>
@@ -5,12 +6,12 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Program-Celebal%20CLE-blue?style=for-the-badge" />
   <img src="https://img.shields.io/badge/Domain-Data%20Engineering-purple?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Assignments-06-success?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Assignments-08-success?style=for-the-badge" />
   <img src="https://img.shields.io/badge/Status-Completed-brightgreen?style=for-the-badge" />
 </p>
 
 <p align="center">
-  <b>A Hands-on Learning Journey in Data Engineering, SQL, Python, Data Warehousing and Azure Databricks.</b>
+  <b>A Hands-on Learning Journey in Data Engineering, SQL, Python, Data Warehousing, Apache Spark and Azure Databricks.</b>
 </p>
 
 ---
@@ -26,11 +27,20 @@
 
 This repository documents my weekly technical assignments and hands-on learning activities completed as part of the **Celebal Learning Engagement (CLE)** program.
 
-The learning journey focuses on developing practical skills in data engineering, database management, Python programming, software development practices, dimensional modelling and cloud-based data platforms.
+The learning journey focuses on developing practical skills in data engineering, database management, Python programming, software development practices, dimensional modelling, distributed data processing and cloud-based data platforms.
 
-Across six weeks, I worked on practical assignments involving SQL analytics, Python-based data processing, Git and GitHub workflows, modular software development, Star Schema implementation with SCD Type 2, and Azure Databricks with Unity Catalog.
+Across eight weeks, I worked on practical assignments involving:
 
-Each weekly folder contains the corresponding assignment implementation, code and supporting documentation.
+- SQL analytics and relational database operations.
+- Python-based data processing and API integration.
+- Git and GitHub version control workflows.
+- Python code refactoring, testing and quality practices.
+- Star Schema implementation with SCD Type 2.
+- Azure Databricks and Unity Catalog.
+- Apache Spark and PySpark fundamentals.
+- Delta Lake transactions, data recovery and optimization.
+
+Each weekly folder contains the corresponding assignment implementation, notebooks, datasets, screenshots and supporting documentation.
 
 ---
 
@@ -44,6 +54,8 @@ Each weekly folder contains the corresponding assignment implementation, code an
 | 04 | Code Refactoring & Testing | [📂 Explore Assignment](Week_4_refactor/) |
 | 05 | Data Warehousing & Modelling | [📂 Explore Assignment](Week_5_Star_Schema/) |
 | 06 | Azure Databricks & Unity Catalog | [📂 Explore Assignment](Week_6_databricks/) |
+| 07 | Apache Spark & PySpark Fundamentals | [📂 Explore Assignment](Week_7_spark/) |
+| 08 | Delta Lake Fundamentals | [📂 Explore Assignment](Week_8_delta_lake/) |
 
 ---
 
@@ -171,9 +183,9 @@ Each weekly folder contains the corresponding assignment implementation, code an
 
 - Exploring the Azure Databricks workspace.
 - Creating and managing Unity Catalog catalogs.
-- Creating schemas and volumes.
+- Creating schemas and managed volumes.
 - Uploading datasets into Unity Catalog volumes.
-- Working with CSV and Parquet files.
+- Working with CSV datasets.
 - Accessing uploaded files using Databricks SQL.
 - Reading files directly through SQL queries.
 - Creating Delta tables using CTAS.
@@ -190,25 +202,128 @@ Each weekly folder contains the corresponding assignment implementation, code an
 
 ---
 
+### 🔹 Week 07 — Apache Spark & PySpark Fundamentals
+
+**Focus:** Distributed Data Processing and Spark DataFrame Operations
+
+This assignment focuses on understanding Apache Spark fundamentals and implementing data processing operations using PySpark with the NYC Taxi dataset.
+
+**Practical Implementation:**
+
+- Loading the NYC Taxi CSV dataset into Databricks.
+- Creating schemas and volumes using Unity Catalog.
+- Defining explicit schemas for Spark DataFrames.
+- Reading and exploring datasets using PySpark.
+- Performing data profiling and descriptive statistics.
+- Checking missing values across dataset columns.
+- Applying DataFrame selection, filtering and column transformations.
+- Creating derived columns such as trip duration and fare per mile.
+- Performing grouping and aggregation operations.
+- Creating a ZIP-to-Borough dimension using ZIP prefixes as an approximate mapping.
+- Implementing INNER JOIN and LEFT ANTI JOIN operations.
+- Joining pickup and drop-off borough information.
+- Performing borough-wise trip analysis.
+- Implementing window functions such as ROW_NUMBER(), RANK() and DENSE_RANK().
+- Identifying top three fare records per borough.
+- Creating temporary views and performing Spark SQL analysis.
+- Analyzing daily trip counts and revenue.
+- Exploring query execution plans using formatted explain plans.
+- Understanding Sort-Merge Join and Broadcast Join strategies.
+- Learning about shuffle operations and Spark query optimization.
+
+**Key Takeaway:** Developed practical understanding of distributed data processing, PySpark DataFrames, joins, window functions, Spark SQL and query optimization techniques.
+
+**Technology:** Python | Apache Spark | PySpark | Databricks | Unity Catalog | Spark SQL | NYC Taxi Dataset
+
+**Assignment Folder:** `Week_7_spark/`
+
+[➡️ View Week 07 Assignment](Week_7_spark/)
+
+---
+
+### 🔹 Week 08 — Delta Lake Fundamentals
+
+**Focus:** ACID Transactions, Incremental Data Processing, Time Travel and Storage Optimization
+
+This assignment focuses on implementing Delta Lake features using Apache Spark and Databricks with the NYC Taxi dataset.
+
+**Practical Implementation:**
+
+**Task 1 – Delta Table Creation and History**
+
+- Creating and managing Delta tables.
+- Generating unique trip identifiers.
+- Converting source datasets into Delta format.
+- Exploring Delta table metadata.
+- Inspecting transaction history.
+- Understanding Delta Lake versioning and ACID transactions.
+
+**Task 2 – Incremental Data Processing Using MERGE**
+
+- Generating corrected taxi fare records.
+- Creating new trip records.
+- Introducing duplicate records for data quality testing.
+- Removing duplicate source records.
+- Implementing MERGE INTO for updates and inserts.
+- Updating 100 existing records.
+- Inserting 10 new records.
+- Validating the final 20,010 records.
+- Testing idempotency by processing the same correction dataset again.
+- Verifying data consistency using fingerprints.
+
+**Task 3 – Time Travel and RESTORE**
+
+- Identifying valid Delta table versions.
+- Capturing original table fingerprints.
+- Performing intentional incorrect updates and deletions.
+- Accessing historical table versions using Time Travel.
+- Comparing historical and current data.
+- Restoring the table to a previous valid version.
+- Validating the restored dataset.
+
+**Task 4 – OPTIMIZE and VACUUM**
+
+- Creating a separate Delta table for small-file experiments.
+- Performing multiple append operations.
+- Generating 20 small data files.
+- Applying OPTIMIZE to combine small files.
+- Reducing the file count from 20 to 1.
+- Comparing storage sizes before and after optimization.
+- Exploring VACUUM and DRY RUN operations.
+- Understanding the default seven-day retention period.
+- Inspecting eligible files for deletion.
+
+**Key Takeaway:** Gained practical understanding of Delta Lake transaction management, incremental data processing, idempotency, historical data recovery and storage optimization.
+
+**Technology:** Python | PySpark | Apache Spark | Databricks | Delta Lake | Unity Catalog | Spark SQL
+
+**Assignment Folder:** `Week_8_delta_lake/`
+
+[➡️ View Week 08 Assignment](Week_8_delta_lake/)
+
+---
+
 ## 🛠️ Technologies & Tools
 
 | Category | Technologies |
 |---|---|
 | Programming Languages | Python, SQL |
 | Relational Database | MySQL 8 |
-| Data Processing | Pandas |
+| Data Processing | Pandas, PySpark |
 | Data Formats | CSV, JSON, Parquet |
 | API Integration | REST API, Requests |
 | Version Control | Git, GitHub |
 | Testing Framework | Pytest |
 | Code Quality | Ruff |
 | Python Configuration | dotenv, TOML |
-| Data Warehousing | Star Schema, SCD Type 2 |
+| Data Warehousing | Star Schema, SCD Type 1, SCD Type 2 |
 | Cloud Platform | Microsoft Azure |
-| Data Engineering | Azure Databricks |
+| Data Engineering Platform | Azure Databricks |
 | Data Governance | Unity Catalog |
+| Distributed Processing | Apache Spark, PySpark |
 | Storage & Analytics | Delta Lake, Databricks SQL |
-| Distributed Processing | PySpark |
+| Data Management | ACID Transactions, MERGE, Time Travel |
+| Optimization | OPTIMIZE, VACUUM, Broadcast Join |
 
 ---
 
@@ -233,7 +348,30 @@ CELEBAL_CLE/
 │   └── Data Warehouse & Star Schema
 │
 ├── Week_6_databricks/
-│   └── Azure Databricks & Unity Catalog
+│   ├── data/
+│   ├── sql/
+│   ├── notebooks/
+│   ├── scripts/
+│   └── README.md
+│
+├── Week_7_spark/
+│   ├── data/
+│   │   └── taxi_trips.csv
+│   ├── notebooks/
+│   │   ├── 00_load_dataset.ipynb
+│   │   └── week7_spark_fundamentals.ipynb
+│   ├── screenshots/
+│   └── README.md
+│
+├── Week_8_delta_lake/
+│   ├── data/
+│   │   ├── taxi_trips.csv
+│   │   └── trips_corrections.csv
+│   ├── notebooks/
+│   │   ├── 00_load_dataset.ipynb
+│   │   └── week8_delta_lake.ipynb
+│   ├── screenshots/
+│   └── README.md
 │
 └── README.md
 ```
@@ -242,15 +380,19 @@ CELEBAL_CLE/
 
 ## 🎯 Key Learning Outcomes
 
-Through these six weeks of practical assignments, I developed knowledge and hands-on experience in:
+Through these eight weeks of practical assignments, I developed knowledge and hands-on experience in:
 
 - **SQL & Database Management:** Writing analytical queries and working with relational databases.
 - **Python Data Engineering:** Building data processing, cleaning and ingestion workflows.
 - **Version Control:** Managing source code and collaborating through GitHub.
 - **Software Engineering:** Applying modular programming, automated testing and code quality practices.
-- **Data Warehousing:** Designing Star Schemas and implementing SCD Type 2.
+- **Data Warehousing:** Designing Star Schemas and implementing SCD Type 1 and SCD Type 2 concepts.
 - **Cloud Data Platforms:** Working with Azure Databricks and Unity Catalog.
-- **Data Analytics:** Exploring datasets and performing SQL-based analytical operations.
+- **Distributed Data Processing:** Using Apache Spark and PySpark for large-scale data transformations.
+- **Data Analytics:** Performing aggregations, joins, ranking and SQL-based analytical operations.
+- **Delta Lake:** Understanding ACID transactions, MERGE, idempotency and Time Travel.
+- **Data Recovery:** Restoring previous table versions and validating data consistency.
+- **Performance Optimization:** Applying OPTIMIZE, VACUUM and broadcast join strategies.
 
 ---
 
@@ -258,26 +400,32 @@ Through these six weeks of practical assignments, I developed knowledge and hand
 
 <p align="center">
   <b>SQL Fundamentals</b> → <b>Python Processing</b> → <b>Git & GitHub</b>
-  <br/>
+  <br/><br/>
   ↓
-  <br/>
+  <br/><br/>
   <b>Code Quality & Testing</b> → <b>Data Warehousing</b> → <b>Azure Databricks</b>
+  <br/><br/>
+  ↓
+  <br/><br/>
+  <b>Apache Spark & PySpark</b> → <b>Delta Lake & Data Optimization</b>
 </p>
 
-This learning journey helped me understand how individual data engineering concepts connect to form practical data processing and analytical workflows.
+This learning journey helped me understand how individual data engineering concepts connect to form reliable data processing, storage and analytical workflows.
 
 ---
 
 ## 📊 Assignment Summary
 
-| Learning Area | Practical Work |
-|---|---|
-| SQL | Querying, joins, CTEs, window functions |
-| Python | File processing, cleaning, REST API |
-| Git & GitHub | Branching, commits, Pull Requests |
-| Code Design | Refactoring, testing, linting |
-| Data Modelling | Star Schema, SCD Type 2 |
-| Databricks | Unity Catalog, volumes, SQL analytics |
+| Week | Learning Area | Practical Work |
+|:---:|---|---|
+| 01 | SQL | Querying, joins, CTEs, window functions |
+| 02 | Python | File processing, cleaning, REST API |
+| 03 | Git & GitHub | Branching, commits, Pull Requests |
+| 04 | Code Design | Refactoring, testing, linting |
+| 05 | Data Modelling | Star Schema, SCD Type 2 |
+| 06 | Databricks | Unity Catalog, volumes, SQL analytics |
+| 07 | Apache Spark | DataFrames, joins, window functions, Spark SQL |
+| 08 | Delta Lake | MERGE, ACID, Time Travel, RESTORE, OPTIMIZE, VACUUM |
 
 ---
 
@@ -300,6 +448,6 @@ Data Engineering | Data Analytics | AI/ML
 
 <p align="center">
   <b>⭐ Thank you for visiting my repository!</b>
-  <br/>
+  <br/><br/>
   <i>Learning by doing. Building skills through practical implementation.</i>
 </p>
